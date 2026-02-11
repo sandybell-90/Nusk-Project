@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Admin - تسجيل الرحلات</title>
+
+<style>
+.logo {
+  position:fixed;
+  top: 10px;
+  right: 60px; 
+  width: 160px; 
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(245, 215, 110, 0.5));
+  z-index: 1000; 
+}
+
+/* عام */
+/* عام */
+body {
+  padding-top:120px;
+  background-color: #000;
+  background-image:
+    linear-gradient(
+      -90deg,
+      rgb(0, 0, 0,1) 0%,
+      rgba(0, 0, 0, 1) 25%,
+      rgba(0, 0, 0, 0.815) 55%,
+      rgba(0, 0, 0, 0.432) 80%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    url("/image/mecca-kaaba-images-1.jpg");
+
+  background-repeat: no-repeat;
+  background-size: 60% auto;
+  background-position: left;
+  background-attachment: fixed;
+
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  direction: rtl;
+  margin: 0;
+  padding: 40px;
+  color: #070707;
+}
+
+/* العنوان */
+h1 {
+  
+  text-align:right;
+  margin-bottom:30px;
+  font-weight:600;
+  color:#7e6e3b; 
+  margin-right:310px; /* محاذاة مع بوكس الإدخال */
+}
+
+/* الحاوية العامة */
+.main-container {
+  margin: 120px auto 0 auto;
+  display:flex;
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+  align-items:flex-start;
+  justify-content:flex-end; /* الإدخال على اليمين */
+}
+
+
+.form {
+  flex:0 0 300px;
+  background:#1c1c1c; /* داكن */
+  padding:40px 30px;
+  border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.6);
+  border:1px solid #444;
+  transition:0.3s;
+}
+
+.form-group { margin-bottom:20px; margin-left: 40px;}
+
+input {
+  width:100%;
+  padding:12px 15px;
+  border-radius:12px;
+  border:1px solid #555;
+  background:#222; /* داكنة */
+  color:#f5f5f5;
+  outline:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+input:focus { border-color:#f5d76e; box-shadow:0 0 8px rgba(245,215,110,0.5); }
+
+button.save {
+  width:100%;
+  padding:12px;
+  border-radius:14px;
+  background: linear-gradient(135deg, #f5d76e, #7e6e3b); 
+  border:none;
+  font-weight:600;
+  color:#0b0b0b;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button.save:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(245,215,110,0.4); }
+
+/* خط الفاصل */
+.divider {
+  width:1px;
+  background:#7e6e3b;
+  margin:0 20px;
+}
+
+/* كروت الرحلات */
+.cards {
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
+  gap:20px;
+}
+
+.flight-card {
+  background:#1f1f1f;
+  border-radius:16px;
+  padding:16px;
+  border:1px solid #333;
+  box-shadow:0 4px 12px rgba(0,0,0,0.6);
+  transition:0.4s;
+}
+
+.flight-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 24px rgba(245,215,110,0.25);
+}
+
+.flight-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+  color:#978b5edc;
+}
+
+.add-company {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:none;
+  background:#f5d76e; 
+  cursor:pointer;
+  color:#0b0b0b;
+  font-weight:bold;
+  font-size:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:0.3s;
+}
+
+.add-company:hover { background:#ffd700; transform:scale(1.1); }
+
+.company-card {
+  background:#2b2b2b;
+  border-radius:12px;
+  padding:10px 12px;
+  margin-top:10px;
+  border:1px solid #8b8b8b;
+  transition:0.3s;
+}
+
+.company-card:hover { transform:translateY(-2px); box-shadow:0 6px 12px rgba(245,215,110,0.2); }
+
+.company-card p { margin:4px 0; font-size:14px; color:#e6e6e6; }
+
+.docs { margin-top:6px; font-size:12px; color:#ccc; }
+
+.docs span { font-weight:600; color:#f5d76e; }
+
+.company-actions {
+  margin-top:6px;
+  display:flex;
+  gap:6px;
+}
+
+.company-actions button {
+  flex:1;
+  padding:6px 0;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-size:12px;
+  transition:0.3s;
+}
+
+/* تعديل وحذف مع Hover أكبر */
+.edit { background: linear-gradient(135deg,  #f5d76e, #7e6e3b); color:#fff; }
+.edit:hover { background: linear-gradient(135deg,  #f5d76e, #dfc263); transform:translateY(-2px); box-shadow:0 6px 12px rgba(209, 196, 19, 0.3); }
+
+.delete { background: linear-gradient(135deg, #837171, #1a1717); color:#fff; }
+.delete:hover { background: linear-gradient(135deg, #ff7878, #ff4d4d); transform:translateY(-2px); box-shadow:0 6px 12px rgba(255,0,0,0.3); }
+
+.not-read { color:#696239; font-weight:600; }
+
+</style>
+
+</head>
+
+<body>
+<img src="image/1709124844-0.png" class="logo">
+<h1>تسجيل الرحلات -صالةالوصول</h1>
+
+<div class="main-container">
+  <div class="form">
+    <div class="form-group"><input type="text" id="flightNumber" placeholder="رقم الرحلة"></div>
+    <div class="form-group"><input type="text" id="companyName" placeholder="اسم الشركة"></div>
+    <div class="form-group"><input type="number" id="passengersCount" placeholder="عدد الركاب" min="0"></div>
+    <button class="save" onclick="saveFlight()">حفظ</button>
+    <p style="text-align:center; 
+          margin-top:60px; 
+           margin-bottom: 0px;
+          color:#f5d76e; 
+          cursor:pointer; 
+          font-weight:500; 
+          font-size:14px;"
+   onclick="window.location.href='user.html'">
+    مشاهدة كمسخدم
+</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="cards" id="flightsContainer"></div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("flights") || "[]");
+let editingCompany = null;
+
+function saveData(){ localStorage.setItem("flights", JSON.stringify(data)); }
+
+function saveFlight() {
+  const flightNumber = document.getElementById("flightNumber").value.trim();
+  const companyName = document.getElementById("companyName").value.trim();
+  const passengers = Number(document.getElementById("passengersCount").value);
+  if(!flightNumber || !companyName){ alert("يرجى تعبئة البيانات"); return; }
+  const passengersHTML = passengers===0 ? '<span class="not-read">لم تتم القراءة</span>' : passengers;
+
+  let flight = data.find(f=>f.flight===flightNumber);
+  if(!flight){ flight={flight:flightNumber, companies:[]}; data.push(flight); }
+
+  if(editingCompany){
+    editingCompany.company = companyName;
+    editingCompany.passengers = passengersHTML;
+    editingCompany = null;
+  } else {
+    flight.companies.push({company:companyName, passengers:passengersHTML, visa:false, tag:false});
+  }
+
+  saveData(); render(); clearInputs();
+}
+
+function prepareAddCompany(flightNumber){
+  document.getElementById("flightNumber").value = flightNumber;
+  document.getElementById("companyName").value = "";
+  document.getElementById("passengersCount").value = "";
+  document.getElementById("companyName").focus();
+}
+
+function render(){
+  const container = document.getElementById("flightsContainer");
+  container.innerHTML="";
+  
+  data.forEach(f=>{
+    // تجاهل الرحلات الفارغة
+    if(f.companies.length === 0) return;
+
+    const card=document.createElement("div"); 
+    card.className="flight-card";
+    card.dataset.flight=f.flight;
+    card.innerHTML=`
+      <div class="flight-header">
+        <p>
+      <img src="image/image-de9FwIdBNTjscvkHUpEA1DyQ5QcF9n.png" alt="طائرة" style="width:35px; vertical-align:middle; margin-left:5px;">
+      رقم الرحلة  <strong>${f.flight}</strong></p>
+        <button class="add-company" onclick="prepareAddCompany('${f.flight}')">+</button>
+      </div>
+      <div class="companies"></div>
+    `;
+
+    const companiesDiv = card.querySelector(".companies");
+    f.companies.forEach(c=>{
+      const co=document.createElement("div"); 
+      co.className="company-card";
+      co.innerHTML=`
+        <p>
+    <img src="image/image-iHFK2I60hobeZy9iO4mGxPM4ob1YYs.png" alt="شركة" style="width:25px; vertical-align:middle; margin-left:5px;">${c.company}</p>
+         <p>
+    <img src="image/image-eul8D3pWw6n8J32F5tqJHvnYub3mwd.png" alt="ركاب" style="width:25px; vertical-align:middle; margin-left:5px;"> ${c.passengers}</p>
+        <div class="docs">
+          فيزا: <span>${c.visa?"✔️":"⬜"}</span> |
+          تاق: <span>${c.tag?"✔️":"⬜"}</span>
+        </div>
+        <div class="company-actions">
+          <button class="edit" onclick="editCompany(this)">تعديل</button>
+          <button class="delete" onclick="deleteCompany(this)">حذف</button>
+        </div>
+      `;
+      companiesDiv.appendChild(co);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+
+function editCompany(btn){
+  const companyDiv = btn.closest(".company-card");
+  const flightCard = btn.closest(".flight-card");
+  const flight = data.find(f=>f.flight===flightCard.dataset.flight);
+  const companyName = companyDiv.querySelector("p").innerText.replace("🏢 ","");
+  editingCompany = flight.companies.find(c=>c.company===companyName);
+
+  document.getElementById("flightNumber").value = flightCard.dataset.flight;
+  document.getElementById("companyName").value = editingCompany.company;
+  const p = editingCompany.passengers;
+  document.getElementById("passengersCount").value = p.includes("لم تتم") ? 0 : p;
+}
+
+function deleteCompany(btn){
+  if(!confirm("حذف هذه الشركة؟")) return;
+  const companyDiv = btn.closest(".company-card");
+  const flightCard = btn.closest(".flight-card");
+  const flight = data.find(f=>f.flight===flightCard.dataset.flight);
+  const companyName = companyDiv.querySelector("p").innerText.replace("🏢 ","");
+  flight.companies = flight.companies.filter(c=>c.company!==companyName);
+  saveData(); render();
+}
+
+function clearInputs(){
+  document.getElementById("flightNumber").value="";
+  document.getElementById("companyName").value="";
+  document.getElementById("passengersCount").value="";
+}
+
+render();
+</script>
+
+</body>
+</html>

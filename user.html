@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>User - رفع الصور</title>
+
+<style>
+body {
+  padding-top:140px;
+  background-color: #000;
+  background-image:
+    linear-gradient(
+      -90deg,
+      rgba(0, 0, 0,1) 0%,
+      rgba(0, 0, 0, 1) 25%,
+      rgba(0, 0, 0, 0.815) 55%,
+      rgba(0, 0, 0, 0.432) 80%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    url("/image/mecca-kaaba-images-1.jpg");
+  background-repeat: no-repeat;
+  background-size: 60% auto;
+  background-position: left;
+  background-attachment: fixed;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  direction: rtl;
+  margin: 0;
+  padding: 40px;
+  color: #f5f5f5;
+}
+
+.logo {
+  position: absolute;
+  top: 20px;
+  right: 60px; 
+  width: 140px;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(245, 215, 110, 0.5));
+  z-index: 1000;
+}
+
+h1 {
+  text-align:right;
+  margin-bottom:40px;
+  font-weight:600;
+  color:#f5d76e;
+  margin-right:310px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(450px,1fr));
+  gap:30px;
+}
+
+/* --- كروت الرحلات أكبر --- */
+.flight-card {
+  background:#1f1f1f;
+  border-radius:22px;
+  padding:30px;
+  border:1px solid #444;
+  box-shadow:0 8px 20px rgba(0,0,0,0.7);
+  transition:0.4s;
+}
+
+.flight-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 14px 32px rgba(245,215,110,0.3);
+}
+
+.flight-header {
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  margin-bottom:20px;
+  color:#f5d76e;
+  font-size:20px;
+  font-weight:600;
+}
+
+/* --- الشركات أكبر --- */
+.company-card {
+  background:#2b2b2b;
+  border-radius:18px;
+  padding:18px 22px;
+  margin-top:16px;
+  border:1px solid #8b8b8b;
+  transition:0.3s;
+}
+
+.company-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(245,215,110,0.25);
+}
+
+.company-card p { 
+  margin:8px 0; 
+  font-size:18px; 
+  color:#e6e6e6; 
+}
+
+.docs { 
+  margin-top:14px; 
+  font-size:16px; 
+  color:#ccc; 
+}
+.docs label { 
+  display:block; 
+  cursor:pointer; 
+  margin-bottom:8px;
+  padding:6px 8px;
+  background:#1c1c1c;
+  border-radius:8px;
+  transition:0.2s;
+}
+.docs label:hover { background:#333; }
+.docs input { display:none; }
+.docs span { font-weight:700; color:#f5d76e; }
+
+.docs .capture-text {
+  font-size:16px;
+  font-weight:bold;
+  color:#f5d76e;
+  margin-bottom:6px;
+}
+</style>
+</head>
+<body>
+
+<img src="image/1709124844-0.png" class="logo">
+<h1> رحلات صالة الوصول</h1>
+
+<div class="cards" id="flightsContainer"></div>
+
+<script>
+// بيانات الرحلات تأتي من LocalStorage الذي أدخله الادمن
+let data = JSON.parse(localStorage.getItem("flights") || "[]");
+
+function saveData(){ localStorage.setItem("flights", JSON.stringify(data)); }
+
+function render(){
+  const container = document.getElementById("flightsContainer");
+  container.innerHTML = "";
+
+  data.forEach((f,fi)=>{
+    if(f.companies.length === 0) return;
+
+    const card = document.createElement("div");
+    card.className = "flight-card";
+    card.innerHTML = `
+      <div class="flight-header">
+        <p>
+          <img src="image/image-de9FwIdBNTjscvkHUpEA1DyQ5QcF9n.png" alt="طائرة" style="width:35px; vertical-align:middle; margin-left:8px;">
+          رحلة <strong>${f.flight}</strong>
+        </p>
+      </div>
+      <div class="companies"></div>
+    `;
+
+    const companiesDiv = card.querySelector(".companies");
+
+    f.companies.forEach((c,ci)=>{
+      const co = document.createElement("div");
+      co.className = "company-card";
+      co.innerHTML = `
+        <p>
+          <img src="image/image-iHFK2I60hobeZy9iO4mGxPM4ob1YYs.png" alt="شركة" style="width:28px; vertical-align:middle; margin-left:8px;">
+          ${c.company}
+        </p>
+        <p>
+          <img src="image/image-eul8D3pWw6n8J32F5tqJHvnYub3mwd.png" alt="ركاب" style="width:28px; vertical-align:middle; margin-left:8px;">
+          ${c.passengers}
+        </p>
+        <div class="docs">
+          <div class="capture-text"> اضف الصور </div>
+          <label>فيزا 
+            <input type="file" accept="image/*" onchange="uploadVisa(${fi},${ci},this)">
+            <span>${c.visa ? "✔️" : "⬜"}</span>
+          </label>
+          <label>تاق 
+            <input type="file" accept="image/*" onchange="uploadTag(${fi},${ci},this)">
+            <span>${c.tag ? "✔️" : "⬜"}</span>
+          </label>
+        </div>
+      `;
+      companiesDiv.appendChild(co);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function uploadVisa(fi,ci,input){
+  data[fi].companies[ci].visa = true;
+  saveData(); render();
+}
+
+function uploadTag(fi,ci,input){
+  data[fi].companies[ci].tag = true;
+  saveData(); render();
+}
+
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* ====== أزرار مودرن ====== */
+
+button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(158, 42, 42, 0.3);
+}
+
+/* زر الحفظ / الإضافة */
+button.save {
+  width: 100%;
+  background: linear-gradient(135deg, #d4af37, #f5d76e);
+  color: #000;
+}
+
+button.save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.5);
+}
+
+/* زر التعديل */
+button.edit {
+  background: linear-gradient(135deg, #1e90ff, #4facfe);
+  color: #fff;
+}
+
+button.edit:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(79, 172, 254, 0.5);
+}
+
+/* زر الحذف */
+button.delete {
+  background: linear-gradient(135deg, #b22222, #ff4d4d);
+  color: #fff;
+}
+
+button.delete:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(255, 77, 77, 0.5);
+}
+
+/* تعطيل الزر */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.company-list {
+  margin-top: 10px;
+  padding-right: 15px;
+}
+
+.company-item {
+  background: rgba(255,255,255,0.03);
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.company-item:hover {
+  box-shadow: 0 0 12px rgba(212,175,55,0.4);
+}
+
+.company-actions button {
+  margin-right: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
